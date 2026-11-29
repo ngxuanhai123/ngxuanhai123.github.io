@@ -1,5 +1,5 @@
 ﻿// Laterano Study - Unified Service Worker (Offline Cache & Performance)
-const CACHE_NAME = 'hihi-portal-v2.7-neobrutalism';
+const CACHE_NAME = 'hihi-portal-v2.8-neobrutalism';
 const CACHE_PREFIX = 'hihi-portal-';
 const STATIC_ASSETS = [
   './',
