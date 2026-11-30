@@ -1,5 +1,5 @@
 ﻿// Laterano Study - Unified Service Worker (Offline Cache & Performance)
-const CACHE_NAME = 'hihi-portal-v2.8-neobrutalism';
+const CACHE_NAME = 'hihi-portal-v2.9-neobrutalism';
 const CACHE_PREFIX = 'hihi-portal-';
 const STATIC_ASSETS = [
   './',
@@ -7,6 +7,10 @@ const STATIC_ASSETS = [
   './hihi-monitor.js',
   './index.html',
   './hihi-phiquiz.css',
+  './laterano-pwa.js',
+  './manifest.webmanifest',
+  './icons/icon.svg',
+  './icons/icon-192.png',
   './swarm-rebuild.js'
 ];
 
@@ -45,6 +49,8 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('fonts.') ||
     url.hostname.includes('cdnjs.') ||
     url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('.webmanifest') ||
+    url.pathname.endsWith('.png') ||
     url.pathname.endsWith('.mp3') ||
     url.pathname.endsWith('.m4a') ||
     url.pathname.endsWith('.webp') ||
