@@ -1320,59 +1320,6 @@ body {
 </script>
 
 <!-- ==========================================================================
-     PHIQUIZ NOTICE MODAL
-     ========================================================================== -->
-<div id="phiquizNoticeModal" class="phiquiz-modal-overlay">
-  <div class="phiquiz-modal-box">
-    <div class="phiquiz-modal-header">
-      <div class="phiquiz-modal-header-left">
-        <div class="phiquiz-modal-icon">
-          <span class="msr msr-filled">tips_and_updates</span>
-        </div>
-        <div>
-          <span class="phiquiz-modal-badge">HƯỚNG DẪN HỌC TẬP</span>
-          <div class="phiquiz-modal-title">Chào mừng bạn đến với Laterano Study!</div>
-        </div>
-      </div>
-      <button class="phiquiz-modal-close" onclick="closePhiQuizNoticeModal()" aria-label="Đóng">&times;</button>
-    </div>
-    <div class="phiquiz-modal-body custom-scrollbar">
-      <div class="phiquiz-modal-item">
-        <div class="phiquiz-check-circle">✓</div>
-        <div><strong>Học từ vựng thông minh:</strong> Ôn tập theo thuật toán ngắt quãng SRS giúp nhớ lâu hơn x3 lần.</div>
-      </div>
-      <div class="phiquiz-modal-item">
-        <div class="phiquiz-check-circle">✓</div>
-        <div><strong>Nghe chép chính tả:</strong> Luyện tai nghe và phản xạ đánh máy chính xác với âm thanh chuẩn bản xứ.</div>
-      </div>
-      <div class="phiquiz-modal-item">
-        <div class="phiquiz-check-circle">✓</div>
-        <div><strong>Bảng vàng thi đua:</strong> Tích lũy điểm kinh nghiệm qua mỗi bài học để đua top cùng bạn bè.</div>
-      </div>
-      <div class="phiquiz-modal-item">
-        <div class="phiquiz-check-circle">✓</div>
-        <div><strong>Đồng bộ đa thiết bị:</strong> Đăng nhập bằng Google để lưu tiến độ học tập trên mọi thiết bị.</div>
-      </div>
-      <div class="phiquiz-modal-update">
-        <span class="msr" style="font-size:16px;">schedule</span>
-        <span>Cập nhật ngày 20/11/2026 • Phiên bản PhiQuiz Neo-Brutalism</span>
-      </div>
-    </div>
-    <div class="phiquiz-modal-footer">
-      <label class="phiquiz-checkbox-wrap">
-        <input type="checkbox" id="phiquizNoticeDontShowAgain">
-        <span>Không nhắc lại thông báo này</span>
-      </label>
-      <button class="btn-phiquiz sm tone-yellow" onclick="closePhiQuizNoticeModal()">Đã hiểu</button>
-    </div>
-  </div>
-</div>
-
-
-
-
-
-<!-- ==========================================================================
      HEADER TOP BAR
      ========================================================================== -->
 <header id="hihi-global-nav" style="border-bottom:2.5px solid var(--color-ink);background:var(--color-surface);position:sticky;top:0;z-index:900;">
@@ -2157,27 +2104,6 @@ body {
 <!-- ==========================================================================
      PWA & SHARED HIHI STUDY SYSTEM SCRIPTS
      ========================================================================== -->
-
-    <script type="text/javascript">
-        // --- Animations ---
-        // Simple entry animation for cards
-        const cards = document.querySelectorAll('.card');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.style.opacity = 1;
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        });
-
-        cards.forEach((card, index) => {
-            card.style.opacity = 0;
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = `all 0.6s ease ${index * 0.1}s`;
-            observer.observe(card);
-        });
-    </script>
 
 <script id="hihi-global-nav-script">
 function applyHiHiTheme(theme) {
@@ -3361,58 +3287,8 @@ if ('serviceWorker' in navigator) {
 
 
 <script>
-// --- NEO-BRUTALISM NOTICE MODAL ---
-window.openHiHiNoticeModal = function() {
-  var modal = document.getElementById('hihiNoticeModal');
-  if (modal) modal.classList.add('active');
-};
-window.closeHiHiNoticeModal = function() {
-  var modal = document.getElementById('hihiNoticeModal');
-  if (modal) modal.classList.remove('active');
-  var chk = document.getElementById('hihiNoticeDontShowAgain');
-  if (chk && chk.checked) {
-    localStorage.setItem('hihi_notice_dismissed', 'true');
-  }
-};
-
 // --- HERO SEARCH INPUT FILTER ---
 window.addEventListener('DOMContentLoaded', function() {
-  var searchInp = document.getElementById('hihiHeroSearchInput');
-  if (searchInp) {
-    searchInp.addEventListener('input', function(e) {
-      var q = (e.target.value || '').toLowerCase().trim();
-      var cards = document.querySelectorAll('.nb-cards-grid .nb-card');
-      cards.forEach(function(card) {
-        var text = (card.textContent || '').toLowerCase();
-        if (!q || text.includes(q)) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  }
-});
-</script>
-
-
-<script>
-window.openPhiQuizNoticeModal = function() {
-  var modal = document.getElementById('phiquizNoticeModal');
-  if (modal) modal.classList.add('active');
-};
-window.closePhiQuizNoticeModal = function() {
-  var modal = document.getElementById('phiquizNoticeModal');
-  if (modal) modal.classList.remove('active');
-  var chk = document.getElementById('phiquizNoticeDontShowAgain');
-  if (chk && chk.checked) {
-    localStorage.setItem('phiquiz_notice_dismissed', 'true');
-  }
-};
-window.addEventListener('DOMContentLoaded', function() {
-  if (!localStorage.getItem('phiquiz_notice_dismissed')) {
-    // Modal only opened when user clicks help
-  }
   var searchInp = document.getElementById('hihiHeroSearchInput');
   if (searchInp) {
     searchInp.addEventListener('input', function(e) {
