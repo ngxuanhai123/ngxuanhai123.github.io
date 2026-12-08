@@ -478,7 +478,7 @@ body {
 
 .hihi-modal-box {
   width: 100%;
-  max-width: 520px;
+  max-width: min(720px, calc(100vw - 32px));
   background: var(--hihi-modal-bg);
   border: 1px solid var(--hihi-modal-border);
   border-radius: 20px;
@@ -535,6 +535,14 @@ body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
+}
+@media (min-width: 720px) {
+  #hihiScriptsModalOverlay .hihi-modal-box {
+    max-width: min(920px, calc(100vw - 32px));
+  }
+  #hihiScriptsModalOverlay .hihi-modal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .hihi-grid-card {
@@ -1323,7 +1331,7 @@ body {
      HEADER TOP BAR
      ========================================================================== -->
 <header id="hihi-global-nav" style="border-bottom:2.5px solid var(--color-ink);background:var(--color-surface);position:sticky;top:0;z-index:900;">
-  <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px;">
+  <div style="max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px;">
     <div style="display:flex;align-items:center;gap:12px;">
       <button class="btn-phiquiz sm tone-surface" onclick="toggleHiHiSysMenu(event)" title="Danh sách ứng dụng Laterano (App Launcher)" style="width:42px;height:42px;padding:0;border-radius:var(--radius-xl);box-shadow:var(--shadow-hard-xs);">
         <span class="msr">apps</span>
@@ -1334,8 +1342,8 @@ body {
       </a>
     </div>
 
-    <!-- Search Input (cao 48px, rộng 20rem) -->
-    <div class="phiquiz-search-wrap" style="flex:1;max-width:20rem;">
+    <!-- Search Input -->
+    <div class="phiquiz-search-wrap" style="flex:1;max-width:28rem;">
       <span class="msr">search</span>
       <input type="text" id="hihiHeroSearchInput" class="phiquiz-search-input" placeholder="Tìm kiếm môn học, tiện ích..." aria-label="Tìm kiếm môn học">
     </div>
