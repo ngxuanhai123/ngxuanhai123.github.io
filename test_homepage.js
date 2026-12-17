@@ -148,7 +148,8 @@ async function runTests() {
     const catholicRosaryOk =
       !html.includes('thanh tịnh') &&
       html.includes('Lần hạt và nghe đọc kinh theo 4 mùa Vui, Sáng, Thương, Mừng (20 mầu nhiệm Mân Côi).');
-    const swUpdated = swSrc.includes('hihi-portal-v3.7-neobrutalism') && swSrc.includes('|lich|');
+    const noFakeStats = !html.includes('phiquiz-stars') && !html.includes('phiquiz-progress-wrap') && !html.includes('bar-fill');
+    const swUpdated = swSrc.includes('hihi-portal-v3.8-neobrutalism') && swSrc.includes('|lich|') && noFakeStats;
     const passed = noOldStudyCopy && hasPortalCopy && catholicRosaryOk && swUpdated;
     recordResult(
       '9. Văn phong Portal đa năng & câu chữ Công giáo Kinh Mân Côi',

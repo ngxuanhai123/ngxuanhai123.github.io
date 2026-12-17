@@ -1,5 +1,5 @@
 // Laterano Study Portal - Root Service Worker (Scoped & Hardened)
-const CACHE_NAME = 'hihi-portal-v3.7-neobrutalism';
+const CACHE_NAME = 'hihi-portal-v3.8-neobrutalism';
 const CACHE_PREFIX = 'hihi-portal-';
 const STATIC_ASSETS = [
   './',
