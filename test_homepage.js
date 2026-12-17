@@ -139,15 +139,16 @@ async function runTests() {
     const hasPortalCopy =
       html.includes('Laterano Hub') &&
       html.includes('Không Gian Laterano Hub') &&
-      html.includes('Ngoại ngữ: Từ vựng SRS, Chính tả &amp; Dịch AI') &&
-      html.includes('Công giáo: Lần hạt Mân Côi &amp; Lịch Phụng Vụ 2027') &&
+      html.includes('Ngoại ngữ: Từ vựng, Chính tả &amp; Dịch') &&
+      html.includes('Công giáo: Kinh Mân Côi &amp; Lịch 2027') &&
+      html.includes('Tiện ích: Ghi chú, Bấm huyệt &amp; AI') &&
       html.includes('Đồng hành mỗi ngày') &&
       html.includes('Hôm nay bạn cần gì?') &&
       manifest.name === 'Laterano Hub';
     const catholicRosaryOk =
       !html.includes('thanh tịnh') &&
-      html.includes('Lần hạt &amp; suy niệm 20 mầu nhiệm Mân Côi mỗi ngày trong không gian cầu nguyện sốt sắng, trực quan và âm thanh trang nghiêm.');
-    const swUpdated = swSrc.includes('hihi-portal-v3.6-neobrutalism') && swSrc.includes('|lich|');
+      html.includes('Lần hạt và nghe đọc kinh theo 4 mùa Vui, Sáng, Thương, Mừng (20 mầu nhiệm Mân Côi).');
+    const swUpdated = swSrc.includes('hihi-portal-v3.7-neobrutalism') && swSrc.includes('|lich|');
     const passed = noOldStudyCopy && hasPortalCopy && catholicRosaryOk && swUpdated;
     recordResult(
       '9. Văn phong Portal đa năng & câu chữ Công giáo Kinh Mân Côi',
