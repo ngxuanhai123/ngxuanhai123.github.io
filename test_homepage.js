@@ -126,6 +126,33 @@ async function runTests() {
     recordResult('6. Đồng bộ Bảng Xếp Hạng toàn hệ sinh thái & Single Sign-On (SSO)', false, e.message);
   }
 
+  // TEST 9: Nội dung Portal đa năng (không giới hạn học tập) & văn phong Công giáo cho Kinh Mân Côi
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.webmanifest'), 'utf8'));
+    const swSrc = fs.readFileSync(swPath, 'utf8');
+    const noOldStudyCopy =
+      !html.includes('Laterano Study | App Học Tập') &&
+      !html.includes('Học mỗi ngày') &&
+      !html.includes('Hôm nay bạn muốn học gì?');
+    const hasPortalCopy =
+      html.includes('Laterano Hub') &&
+      html.includes('Đồng hành mỗi ngày') &&
+      html.includes('Hôm nay bạn cần gì?') &&
+      manifest.name === 'Laterano Hub';
+    const catholicRosaryOk =
+      !html.includes('thanh tịnh') &&
+      html.includes('Lần hạt &amp; suy niệm 20 mầu nhiệm Mân Côi mỗi ngày trong không gian cầu nguyện sốt sắng, trực quan và âm thanh trang nghiêm.');
+    const swUpdated = swSrc.includes('hihi-portal-v3.5-neobrutalism') && swSrc.includes('|lich|');
+    const passed = noOldStudyCopy && hasPortalCopy && catholicRosaryOk && swUpdated;
+    recordResult(
+      '9. Văn phong Portal đa năng & câu chữ Công giáo Kinh Mân Côi',
+      passed,
+      `noOld=${noOldStudyCopy}, portal=${hasPortalCopy}, catholic=${catholicRosaryOk}, sw=${swUpdated}`
+    );
+  } catch (e) {
+    recordResult('9. Văn phong Portal đa năng & câu chữ Công giáo Kinh Mân Côi', false, e.message);
+  }
+
   const passedCount = results.filter(r => r.passed).length;
   console.log('\n====================================================');
   console.log(`📊 KẾT QUẢ KIỂM THỬ: ${passedCount}/${results.length} bài test vượt qua`);

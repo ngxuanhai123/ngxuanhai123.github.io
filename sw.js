@@ -1,5 +1,5 @@
 // Laterano Study Portal - Root Service Worker (Scoped & Hardened)
-const CACHE_NAME = 'hihi-portal-v3.4-neobrutalism';
+const CACHE_NAME = 'hihi-portal-v3.5-neobrutalism';
 const CACHE_PREFIX = 'hihi-portal-';
 const STATIC_ASSETS = [
   './',
@@ -14,7 +14,7 @@ const STATIC_ASSETS = [
   './swarm-rebuild.js'
 ];
 
-const SUB_APP_PATH_RE = /^\/(tuvung|chinhta|dich|dich-ios|note|bamhuyet|indo|rosa|rosa-audio|nhachocbai|3000tv)(\/|$)/;
+const SUB_APP_PATH_RE = /^\/(tuvung|chinhta|dich|dich-ios|note|bamhuyet|indo|rosa|rosa-audio|lich|nhachocbai|3000tv)(\/|$)/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
